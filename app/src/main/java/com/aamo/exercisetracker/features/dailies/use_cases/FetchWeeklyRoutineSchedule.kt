@@ -22,8 +22,8 @@ fun fetchWeeklyRoutineScheduleFlow(
       val dayMillis = currentDate.atStartOfDay().plusDays((i - todayIndex).toLong())
         .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
-      map.filter { (rws, _) -> rws.schedule?.isDaySelected(day.getDayNumber()) == true }
-        .map { (rws, progresses) ->
+      map.filter { [rws, _] -> rws.schedule?.isDaySelected(day.getDayNumber()) == true }
+        .map { [rws, progresses] ->
           DailiesRoutineModel(
             routine = rws.routine, progress = DailiesRoutineModel.Progress(
               finishedCount = progresses.count { (_, progress) ->

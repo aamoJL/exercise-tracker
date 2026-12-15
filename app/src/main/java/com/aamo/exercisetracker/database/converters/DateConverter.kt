@@ -1,10 +1,10 @@
 package com.aamo.exercisetracker.database.converters
 
-import androidx.room.TypeConverter
+import androidx.room3.ColumnTypeConverter
 import java.util.Date
 
 class DateConverter {
-  @TypeConverter
+  @ColumnTypeConverter
   fun fromTimestamp(millis: Long?): Date? {
     return millis?.let { Date(it) }
   }
@@ -12,7 +12,7 @@ class DateConverter {
   /**
    * @return timestamp in milliseconds
    */
-  @TypeConverter
+  @ColumnTypeConverter
   fun dateToTimestamp(date: Date?): Long? {
     return date?.time
   }

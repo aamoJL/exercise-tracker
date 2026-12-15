@@ -25,7 +25,7 @@ interface ICountdownTimerService {
   fun cancel() {}
 }
 
-open class CountdownTimerService() : Service(), ICountdownTimerService {
+open class CountdownTimerService : Service(), ICountdownTimerService {
   private data class TimerProperties(
     val startTime: Long,
     val duration: Duration,

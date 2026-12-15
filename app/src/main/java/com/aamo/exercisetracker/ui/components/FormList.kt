@@ -56,7 +56,7 @@ fun FormList(
 @PreviewLightDark
 @Composable
 private fun Preview() {
-  ExerciseTrackerTheme() {
+  ExerciseTrackerTheme {
     FormList(title = "Title", actions = {
       OutlinedIconButton(onClick = {}) {
         Icon(

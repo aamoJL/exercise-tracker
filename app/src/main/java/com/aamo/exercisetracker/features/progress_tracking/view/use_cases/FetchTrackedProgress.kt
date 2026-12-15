@@ -11,15 +11,15 @@ fun fetchTrackedProgressFlow(
 ): Flow<ProgressTrackingTrackedProgressModel> {
   return (dao.getProgressWithValuesFlow(progressId)).map {
     it ?: throw IllegalStateException("Failed to fetch data")
-  }.map { (progress, values) ->
+  }.map { (trackedProgress, values) ->
     ProgressTrackingTrackedProgressModel(
-      id = progress.id,
-      name = progress.name,
+      id = trackedProgress.id,
+      name = trackedProgress.name,
       values = values.sortedBy { it.addedDate }.map { it.value },
-      recordUnit = progress.unit,
-      progressType = if (progress.hasStopWatch) ProgressTrackingTrackedProgressModel.ProgressType.STOPWATCH
-      else if (progress.timerTime?.let { it > 0 } == true) ProgressTrackingTrackedProgressModel.ProgressType.COUNTDOWN
+      recordUnit = trackedProgress.unit,
+      progressType = if (trackedProgress.hasStopWatch) ProgressTrackingTrackedProgressModel.ProgressType.STOPWATCH
+      else if (trackedProgress.timerTime?.let { it > 0 } == true) ProgressTrackingTrackedProgressModel.ProgressType.COUNTDOWN
       else ProgressTrackingTrackedProgressModel.ProgressType.REPETITION,
-      countdownTime = progress.timerTime?.milliseconds)
+      countdownTime = trackedProgress.timerTime?.milliseconds)
   }
 }

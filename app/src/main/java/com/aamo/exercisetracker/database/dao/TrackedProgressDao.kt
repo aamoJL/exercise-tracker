@@ -2,10 +2,11 @@
 
 package com.aamo.exercisetracker.database.dao
 
-import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Query
-import androidx.room.Upsert
+import androidx.room3.Dao
+import androidx.room3.Delete
+import androidx.room3.Query
+import androidx.room3.Transaction
+import androidx.room3.Upsert
 import com.aamo.exercisetracker.database.entities.TrackedProgress
 import com.aamo.exercisetracker.database.entities.TrackedProgressValue
 import com.aamo.exercisetracker.database.entities.TrackedProgressWithValues
@@ -17,6 +18,7 @@ interface TrackedProgressDao {
   @Query("SELECT * FROM tracked_progress WHERE id = :id")
   suspend fun getTrackedProgress(id: Long): TrackedProgress?
 
+  @Transaction
   @Query("SELECT * FROM tracked_progress WHERE id = :progressId")
   fun getProgressWithValuesFlow(progressId: Long): Flow<TrackedProgressWithValues?>
 

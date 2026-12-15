@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,7 +69,6 @@ import com.aamo.exercisetracker.utility.viewmodels.IClock
 import com.aamo.exercisetracker.utility.viewmodels.ITimer
 import com.aamo.exercisetracker.utility.viewmodels.StopwatchTimer
 import com.aamo.exercisetracker.utility.viewmodels.ViewModelState
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
@@ -161,7 +159,6 @@ class ProgressTrackingScreenViewModel(
   }
 }
 
-@OptIn(ExperimentalCoroutinesApi::class)
 fun NavGraphBuilder.progressTrackingScreen(
   onBack: () -> Unit, onEdit: (id: Long) -> Unit, onShowRecords: (id: Long) -> Unit
 ) {
@@ -256,7 +253,6 @@ fun NavGraphBuilder.progressTrackingScreen(
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProgressTrackingScreenContent(
   model: ProgressTrackingTrackedProgressModel,

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -99,7 +98,7 @@ class ExerciseScreenViewModel(
     }
 
     val exerciseName = exercise.name
-    val currentSet = ViewModelState<SetState>(SetState(0))
+    val currentSet = ViewModelState(SetState(0))
     val restTimerState =
       if (exercise.restDuration > 0.seconds) TimerState(exercise.restDuration) else null
   }
@@ -203,13 +202,13 @@ fun NavGraphBuilder.exerciseScreen(
   onBack: () -> Unit, onEdit: (exerciseId: Long, routineId: Long) -> Unit
 ) {
   composable<ExerciseScreen> { navStack ->
-    val (exerciseId) = navStack.toRoute<ExerciseScreen>()
+    val (id) = navStack.toRoute<ExerciseScreen>()
     val context = LocalContext.current
     val dao = RoutineDatabase.getDatabase(context.applicationContext).routineDao()
     val viewmodel: ExerciseScreenViewModel = viewModel(factory = viewModelFactory {
       initializer {
         ExerciseScreenViewModel(
-          fetchData = { fetchExercise(dao = dao, exerciseId = exerciseId) },
+          fetchData = { fetchExercise(dao = dao, exerciseId = id) },
           saveProgress = { progress ->
             saveExerciseProgress(dao = dao, progress = progress).also {
               onBack()
@@ -269,7 +268,7 @@ fun NavGraphBuilder.exerciseScreen(
       ExerciseScreenContent(
         uiState = it,
         onBack = onBack,
-        onEdit = { viewmodel.model?.also { model -> onEdit(exerciseId, model.routineId) } },
+        onEdit = { viewmodel.model?.also { model -> onEdit(id, model.routineId) } },
         onStartSet = { viewmodel.startSet(timerService) },
         onStopSetTimer = { viewmodel.stopCountdown() },
         onCancelSet = { viewmodel.cancelCountdown() },
@@ -281,7 +280,6 @@ fun NavGraphBuilder.exerciseScreen(
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 private fun ExerciseScreenContent(
   uiState: ExerciseScreenViewModel.UiState,
   onBack: () -> Unit,

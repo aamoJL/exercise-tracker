@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,11 +73,11 @@ fun NavGraphBuilder.routineScreen(
   onEdit: (id: Long) -> Unit
 ) {
   composable<RoutineScreen> { navStack ->
-    val (routineId: Long, showProgress: Boolean) = navStack.toRoute<RoutineScreen>()
+    val (id: Long, showProgress: Boolean) = navStack.toRoute<RoutineScreen>()
     val dao = RoutineDatabase.getDatabase(LocalContext.current.applicationContext).routineDao()
     val viewmodel: RoutineScreenViewModel = viewModel(factory = viewModelFactory {
       initializer {
-        RoutineScreenViewModel(fetchData = { fetchRoutineFlow(dao = dao, routineId = routineId) })
+        RoutineScreenViewModel(fetchData = { fetchRoutineFlow(dao = dao, routineId = id) })
       }
     })
     val model by viewmodel.model.collectAsStateWithLifecycle()
@@ -91,13 +90,12 @@ fun NavGraphBuilder.routineScreen(
         onBack = onBack,
         onAddExercise = onAddExercise,
         onSelectExercise = onSelectExercise,
-        onEdit = { onEdit(routineId) })
+        onEdit = { onEdit(id) })
     }
   }
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 private fun RoutineScreenContent(
   routine: Routine,
   exercises: List<ExerciseWithProgress>,

@@ -10,7 +10,7 @@ interface ITimer {
   fun cleanup() {}
 }
 
-class BasicTimer() : ITimer {
+class BasicTimer : ITimer {
   private var timer: Timer? = null
 
   override fun start(duration: Duration, onFinished: () -> Unit) {

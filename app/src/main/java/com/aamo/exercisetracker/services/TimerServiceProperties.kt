@@ -11,7 +11,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
 @Suppress("HardCodedStringLiteral")
-class TimerServiceProperties() {
+class TimerServiceProperties {
   companion object {
     const val PERMISSION_CODE: Int = 1
     const val CHANNEL_ID: String = "Timer channel"

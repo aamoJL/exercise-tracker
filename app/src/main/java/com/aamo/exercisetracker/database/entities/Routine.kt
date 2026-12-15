@@ -2,13 +2,13 @@
 
 package com.aamo.exercisetracker.database.entities
 
-import androidx.room.ColumnInfo
-import androidx.room.Embedded
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
-import androidx.room.Relation
+import androidx.room3.ColumnInfo
+import androidx.room3.Embedded
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
+import androidx.room3.Relation
 import com.aamo.exercisetracker.utility.extensions.date.Day
 import com.aamo.exercisetracker.utility.extensions.general.EMPTY
 
@@ -57,12 +57,12 @@ data class RoutineSchedule(
 
 data class RoutineWithSchedule(
   @Embedded val routine: Routine,
-  @Relation(entity = RoutineSchedule::class, parentColumn = "id", entityColumn = "routine_id")
+  @Relation(entity = RoutineSchedule::class, parentColumns = ["id"], entityColumns = ["routine_id"])
   val schedule: RoutineSchedule?
 )
 
 data class RoutineWithExerciseProgresses(
   @Embedded val routine: Routine,
-  @Relation(entity = Exercise::class, parentColumn = "id", entityColumn = "routine_id")
+  @Relation(entity = Exercise::class, parentColumns = ["id"], entityColumns = ["routine_id"])
   val exerciseProgresses: List<ExerciseWithProgress>
 )

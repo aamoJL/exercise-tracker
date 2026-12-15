@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.features.routine
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navigation
@@ -14,7 +13,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class RoutinePage(val id: Long, val showProgress: Boolean = false)
 
-@OptIn(ExperimentalMaterial3Api::class)
 fun NavGraphBuilder.routinePage(
   navController: NavController, onBack: () -> Unit, onSelectExercise: (Long) -> Unit
 ) {

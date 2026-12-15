@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,7 +42,6 @@ import kotlin.math.max
  * @param strokeCap stroke cap to use for the ends of this progress indicator
  * @param gapSize size of the gap between the progress indicator and the track
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SegmentedCircularProgressIndicator(
   progress: () -> Float,
@@ -87,7 +85,7 @@ fun SegmentedCircularProgressIndicator(
       floor(((sweep - segmentAngle * completeProgressSegments) / segmentAngle) * 1000) / 1000
     val incompleteSegments = (segments - completeProgressSegments - ceil(fractionSegment)).toInt()
 
-    repeat(completeProgressSegments) { i ->
+    repeat(completeProgressSegments) { _ ->
       angleCursor += gapDeltaSweep
       drawCircularIndicator(
         startAngle = angleCursor, sweep = segmentSweep, color = color, stroke = stroke
@@ -111,7 +109,7 @@ fun SegmentedCircularProgressIndicator(
       angleCursor += (progressSegment + incompleteSegment + gapDeltaSweep)
     }
 
-    repeat(incompleteSegments) { i ->
+    repeat(incompleteSegments) { _ ->
       angleCursor += gapDeltaSweep
       drawCircularIndicator(
         startAngle = angleCursor, sweep = segmentSweep, color = trackColor, stroke = stroke

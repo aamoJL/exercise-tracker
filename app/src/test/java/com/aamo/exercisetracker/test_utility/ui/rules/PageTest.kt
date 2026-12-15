@@ -26,6 +26,7 @@ import com.aamo.exercisetracker.features.exercise.form.use_cases.fetchExercise
 import com.aamo.exercisetracker.test_utility.ui.extensions.waitForDisplayed
 import com.aamo.exercisetracker.utility.extensions.general.EMPTY
 import com.aamo.exercisetracker.utility.tags.UITag
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Before
@@ -46,7 +47,7 @@ open class PageTest {
   }
 
   @After
-  open fun cleanup() {
+  open fun cleanup() = runTest {
     RoutineDatabase.getDatabase(rule.activity.applicationContext).clearAllTables()
   }
 

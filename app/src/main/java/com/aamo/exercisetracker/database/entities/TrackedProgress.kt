@@ -2,13 +2,13 @@
 
 package com.aamo.exercisetracker.database.entities
 
-import androidx.room.ColumnInfo
-import androidx.room.Embedded
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
-import androidx.room.Relation
+import androidx.room3.ColumnInfo
+import androidx.room3.Embedded
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
+import androidx.room3.Relation
 import com.aamo.exercisetracker.utility.extensions.general.EMPTY
 import java.util.Date
 
@@ -41,6 +41,6 @@ data class TrackedProgressValue(
 
 data class TrackedProgressWithValues(
   @Embedded val trackedProgress: TrackedProgress,
-  @Relation(parentColumn = "id", entityColumn = "tracked_progress_id")
+  @Relation(parentColumns = ["id"], entityColumns = ["tracked_progress_id"])
   val values: List<TrackedProgressValue>
 )

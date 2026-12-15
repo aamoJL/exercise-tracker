@@ -1,11 +1,11 @@
 package com.aamo.exercisetracker.database
 
 import android.content.Context
-import androidx.room.AutoMigration
-import androidx.room.Database
-import androidx.room.Room
-import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
+import androidx.room3.AutoMigration
+import androidx.room3.ColumnTypeConverters
+import androidx.room3.Database
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
 import com.aamo.exercisetracker.BuildConfig
 import com.aamo.exercisetracker.database.converters.DateConverter
 import com.aamo.exercisetracker.database.converters.DurationConverter
@@ -31,7 +31,7 @@ import com.aamo.exercisetracker.database.migrations.VersionFourToFiveAutoMigrati
     AutoMigration(from = 4, to = 5, spec = VersionFourToFiveAutoMigrationSpec::class),
   ],
 )
-@TypeConverters(
+@ColumnTypeConverters(
   DurationConverter::class, DateConverter::class, ExerciseSetValueTypeConverter::class
 )
 abstract class RoutineDatabase : RoomDatabase() {

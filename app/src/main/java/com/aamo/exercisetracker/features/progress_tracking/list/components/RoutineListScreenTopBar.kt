@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.features.progress_tracking.list.components
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -28,7 +27,6 @@ fun RoutineListScreenTopBar(
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun UnselectionTopBar(
   filterWord: String,
@@ -50,7 +48,6 @@ private fun UnselectionTopBar(
   })
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SelectionTopBar(selectionCount: Int, onDeleteSelected: () -> Unit) {
   TopAppBar(title = {

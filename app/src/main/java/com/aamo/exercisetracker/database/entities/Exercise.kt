@@ -2,13 +2,13 @@
 
 package com.aamo.exercisetracker.database.entities
 
-import androidx.room.ColumnInfo
-import androidx.room.Embedded
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
-import androidx.room.Relation
+import androidx.room3.ColumnInfo
+import androidx.room3.Embedded
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
+import androidx.room3.Relation
 import com.aamo.exercisetracker.utility.extensions.general.EMPTY
 import java.util.Date
 import kotlin.time.Duration
@@ -69,16 +69,11 @@ data class ExerciseProgress(
 
 data class ExerciseWithSets(
   @Embedded val exercise: Exercise,
-  @Relation(parentColumn = "id", entityColumn = "exercise_id") val sets: List<ExerciseSet>,
+  @Relation(parentColumns = ["id"], entityColumns = ["exercise_id"]) val sets: List<ExerciseSet>,
 )
 
 data class ExerciseWithProgress(
   @Embedded val exercise: Exercise,
-  @Relation(parentColumn = "id", entityColumn = "exercise_id") val progress: ExerciseProgress?,
-)
-
-data class ExerciseWithProgressAndSets(
-  @Embedded val exercise: Exercise,
-  @Relation(parentColumn = "id", entityColumn = "exercise_id") val sets: List<ExerciseSet>,
-  @Relation(parentColumn = "id", entityColumn = "exercise_id") val progress: ExerciseProgress?,
+  @Relation(parentColumns = ["id"], entityColumns = ["exercise_id"])
+  val progress: ExerciseProgress?,
 )

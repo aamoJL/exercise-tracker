@@ -1,16 +1,16 @@
 package com.aamo.exercisetracker.database.converters
 
-import androidx.room.TypeConverter
+import androidx.room3.ColumnTypeConverter
 import com.aamo.exercisetracker.database.entities.ExerciseSet
 
 class ExerciseSetValueTypeConverter {
-  @TypeConverter
+  @ColumnTypeConverter
   fun to(typeId: Int?): ExerciseSet.ValueType {
     return ExerciseSet.ValueType.entries.firstOrNull { it.id == typeId }
       ?: ExerciseSet.ValueType.REPETITION
   }
 
-  @TypeConverter
+  @ColumnTypeConverter
   fun from(type: ExerciseSet.ValueType?): Int {
     return type?.id ?: 0
   }

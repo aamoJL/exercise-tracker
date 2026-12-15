@@ -31,7 +31,7 @@ import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun SetInfo(set: ExerciseSet?, onStartSet: () -> Unit, onFinishExercise: () -> Unit) {
-  ElevatedCard() {
+  ElevatedCard {
     Column(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(16.dp),

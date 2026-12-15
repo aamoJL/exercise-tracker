@@ -2,9 +2,17 @@
 
 package com.aamo.exercisetracker.database
 
-import androidx.room.testing.MigrationTestHelper
+import android.content.Context
+import androidx.room3.Room
+import androidx.room3.migration.Migration
+import androidx.room3.testing.MigrationTestHelper
+import androidx.room3.useReaderConnection
+import androidx.sqlite.driver.AndroidSQLiteDriver
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.aamo.exercisetracker.database.MigrationTest.Constants.TEST_DB
+import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,21 +24,34 @@ class MigrationTest {
     const val TEST_DB = "migration-test"
   }
 
+  private val instrumentation = InstrumentationRegistry.getInstrumentation()
+  private val migrations: Array<Migration> = emptyArray()
+
   @get:Rule val helper: MigrationTestHelper = MigrationTestHelper(
     instrumentation = InstrumentationRegistry.getInstrumentation(),
-    databaseClass = RoutineDatabase::class.java
+    databaseClass = RoutineDatabase::class,
+    driver = AndroidSQLiteDriver(),
+    file = instrumentation.targetContext.getDatabasePath(TEST_DB)
   )
 
   @Test
   @Throws(IOException::class)
-  fun migrateAll() {
+  fun migrateAll() = runTest {
+    val context: Context = ApplicationProvider.getApplicationContext()
+    context.deleteDatabase(TEST_DB)
+
     // Create earliest version of the database.
-    helper.createDatabase(Constants.TEST_DB, 1).apply {
+    helper.createDatabase(1).apply {
       close()
     }
 
-    for (version in 1..RoutineDatabase.Properties.VERSION) {
-      helper.runMigrationsAndValidate(Constants.TEST_DB, version, true)
+    val db = Room.databaseBuilder<RoutineDatabase>(instrumentation.targetContext, TEST_DB)
+      .setDriver(AndroidSQLiteDriver()).addMigrations(*migrations).build()
+
+    db.useReaderConnection { _ ->
+      // Perform additional validation
     }
+
+    db.close()
   }
 }

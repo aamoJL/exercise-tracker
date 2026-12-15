@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -48,7 +47,6 @@ import com.aamo.exercisetracker.ui.components.inputs.BackNavigationIconButton
 import com.aamo.exercisetracker.ui.components.modals.DeleteDialog
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.toClockString
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
@@ -87,7 +85,6 @@ class TrackedProgressRecordListScreenViewModel(
   }
 }
 
-@OptIn(ExperimentalCoroutinesApi::class)
 fun NavGraphBuilder.trackedProgressRecordListScreen(onBack: () -> Unit) {
   composable<TrackedProgressRecordListScreen> { navStack ->
     val progressId = navStack.toRoute<TrackedProgressRecordListScreen>().progressId
@@ -114,7 +111,6 @@ fun NavGraphBuilder.trackedProgressRecordListScreen(onBack: () -> Unit) {
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TrackedProgressRecordListScreenContent(
   model: TrackedProgressRecordListModel,
@@ -177,7 +173,32 @@ private fun TrackedProgressRecordListScreenContent(
     ) {
       LazyColumn(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier) {
         items(items = model.records, key = { it.id }) { record ->
-          ListItem(headlineContent = {
+          ListItem(
+            overlineContent = {
+              Text(text = SimpleDateFormat.getDateInstance().format(record.addedDate))
+            },
+            trailingContent = {
+              if (selectedRecord == record) {
+                Row {
+                  IconButton(onClick = { showDeleteDialog = true }) {
+                    Icon(
+                      painter = painterResource(R.drawable.rounded_delete_24),
+                      contentDescription = stringResource(R.string.cd_delete_record)
+                    )
+                  }
+                  IconButton(onClick = { showEditRecordDialog = true }) {
+                    Icon(
+                      painter = painterResource(R.drawable.rounded_edit_24),
+                      contentDescription = stringResource(R.string.cd_edit_record)
+                    )
+                  }
+                }
+              }
+            },
+            modifier = Modifier.clickable {
+              selectedRecord = if (selectedRecord != record) record else null
+            },
+          ) {
             when (model.valueType) {
               TrackedProgressRecordListModel.ValueType.COUNT -> Text(text = "${record.value} ${model.valueUnit}")
               TrackedProgressRecordListModel.ValueType.DURATION -> Text(
@@ -185,28 +206,7 @@ private fun TrackedProgressRecordListScreenContent(
                   .toClockString(hasHours = true)
               )
             }
-          }, overlineContent = {
-            Text(text = SimpleDateFormat.getDateInstance().format(record.addedDate))
-          }, trailingContent = {
-            if (selectedRecord == record) {
-              Row {
-                IconButton(onClick = { showDeleteDialog = true }) {
-                  Icon(
-                    painter = painterResource(R.drawable.rounded_delete_24),
-                    contentDescription = stringResource(R.string.cd_delete_record)
-                  )
-                }
-                IconButton(onClick = { showEditRecordDialog = true }) {
-                  Icon(
-                    painter = painterResource(R.drawable.rounded_edit_24),
-                    contentDescription = stringResource(R.string.cd_edit_record)
-                  )
-                }
-              }
-            }
-          }, modifier = Modifier.clickable {
-            selectedRecord = if (selectedRecord != record) record else null
-          })
+          }
         }
       }
     }

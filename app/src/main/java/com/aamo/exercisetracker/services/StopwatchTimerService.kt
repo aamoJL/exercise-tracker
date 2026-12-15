@@ -19,7 +19,7 @@ interface IStopwatchTimerService {
   fun cancel() {}
 }
 
-class StopwatchTimerService() : Service(), IStopwatchTimerService {
+class StopwatchTimerService : Service(), IStopwatchTimerService {
   private data class Properties(val startTime: Long)
 
   private val binder = BinderHelper()

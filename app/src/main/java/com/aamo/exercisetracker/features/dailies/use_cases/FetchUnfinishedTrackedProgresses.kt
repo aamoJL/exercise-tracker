@@ -10,12 +10,8 @@ fun fetchUnfinishedTrackedProgressesFlow(
   dao: TrackedProgressDao, currentTimeMillis: Long
 ): Flow<List<TrackedProgress>> {
   return dao.getProgressesWithValuesFlow().map { map ->
-    map.filter { (progress, values) ->
-      if (progress.intervalWeeks == 0) false
-      else {
-        values.maxByOrNull { value -> value.addedDate }?.addedDate?.time?.let { addedMillis -> currentTimeMillis - addedMillis >= progress.intervalWeeks.weeks.inWholeMilliseconds }
-          ?: true
-      }
-    }.map { (progress, _) -> progress }.sortedBy { it.name }
+    map.filter { [progress, values] ->
+      (progress.intervalWeeks != 0 && values.maxByOrNull { value -> value.addedDate }?.addedDate?.time?.let { addedMillis -> currentTimeMillis - addedMillis >= progress.intervalWeeks.weeks.inWholeMilliseconds } ?: true)
+    }.map { [progress, _] -> progress }.sortedBy { it.name }
   }
 }

@@ -9,12 +9,13 @@ fun fetchTrackedProgressRecordsFlow(
   dao: TrackedProgressDao, progressId: Long
 ): Flow<TrackedProgressRecordListModel> {
   return dao.getProgressWithValuesFlow(progressId)
-    .map { it ?: throw IllegalStateException("Failed to fetch data") }.map { (progress, values) ->
+    .map { it ?: throw IllegalStateException("Failed to fetch data") }
+    .map { (trackedProgress, values) ->
       TrackedProgressRecordListModel(
-        progressName = progress.name,
-        valueUnit = progress.unit,
+        progressName = trackedProgress.name,
+        valueUnit = trackedProgress.unit,
         records = values.sortedByDescending { it.addedDate },
-        valueType = if (progress.hasStopWatch) TrackedProgressRecordListModel.ValueType.DURATION
+        valueType = if (trackedProgress.hasStopWatch) TrackedProgressRecordListModel.ValueType.DURATION
         else TrackedProgressRecordListModel.ValueType.COUNT
       )
     }
