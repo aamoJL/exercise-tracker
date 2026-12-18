@@ -26,7 +26,7 @@ import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.ui.components.BackgroundSurface
 import com.aamo.exercisetracker.ui.components.SegmentedCircularProgressIndicator
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
+import com.aamo.utility.extensions.ifElse
 import kotlin.math.min
 
 @Composable

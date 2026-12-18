@@ -18,7 +18,7 @@ import com.aamo.exercisetracker.MainActivity
 import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.test_utility.ui.TestTags
 import com.aamo.exercisetracker.ui.components.inputs.text_field.SearchTextField
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import org.junit.Assert
 import org.junit.Rule
 import org.junit.Test

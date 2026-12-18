@@ -37,7 +37,7 @@ import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.ui.components.modals.GesturelessModalBottomSheet
 import com.aamo.exercisetracker.ui.preview.BooleanPreviewParameterProvider
 import com.aamo.exercisetracker.utility.extensions.date.toClockString
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
+import com.aamo.utility.extensions.ifElse
 import kotlin.concurrent.timer
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds

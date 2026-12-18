@@ -21,7 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
-import com.aamo.exercisetracker.utility.extensions.general.letIf
+import com.aamo.utility.extensions.letIf
 
 @Composable
 fun <T> NumberField(

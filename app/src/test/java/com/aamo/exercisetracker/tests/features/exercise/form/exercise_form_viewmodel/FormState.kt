@@ -1,70 +1,84 @@
 package com.aamo.exercisetracker.tests.features.exercise.form.exercise_form_viewmodel
 
+import com.aamo.exercisetracker.database.entities.Exercise
+import com.aamo.exercisetracker.database.entities.ExerciseSet
 import com.aamo.exercisetracker.features.exercise.form.ExerciseFormViewModel
-import com.aamo.exercisetracker.features.exercise.form.models.ExerciseFormFields
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue
 import org.junit.Test
 import kotlin.time.Duration.Companion.minutes
 
 @Suppress("HardCodedStringLiteral")
-class FormState {
+class Form {
   @Test
   fun canSave() {
-    val fields = ExerciseFormFields(
+    val exercise = Exercise(
+      routineId = 0,
       name = "Exercise 1",
       restDuration = 3.minutes,
+    )
+    val set = ExerciseSet(
+      exerciseId = 0,
       unit = "Unit",
-      setValues = listOf(1, 2, 3),
-      hasTimer = false
+      value = 1,
+      valueType = ExerciseSet.ValueType.REPETITION,
     )
 
     listOf(
-      ExerciseFormViewModel.FormState(fields = fields),
-      ExerciseFormViewModel.FormState(fields = fields.copy(restDuration = 0.minutes)),
-      ExerciseFormViewModel.FormState(fields = fields.copy(hasTimer = true, unit = String.EMPTY)),
-      ExerciseFormViewModel.FormState(fields = fields.copy(hasTimer = true)),
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)),
+      ExerciseFormViewModel.ExerciseForm(exercise.copy(restDuration = 0.minutes), listOf(set)),
+      ExerciseFormViewModel.ExerciseForm(
+        exercise, listOf(set.copy(unit = String.EMPTY, valueType = ExerciseSet.ValueType.COUNTDOWN))
+      ),
+      ExerciseFormViewModel.ExerciseForm(
+        exercise, listOf(set.copy(valueType = ExerciseSet.ValueType.COUNTDOWN))
+      ),
     ).forEach {
-      assertTrue(it.canSave())
+      assertTrue(it.isValid)
     }
 
     listOf(
-      ExerciseFormViewModel.FormState(fields = fields.copy(name = String.EMPTY)),
-      ExerciseFormViewModel.FormState(fields = fields.copy(hasTimer = false, unit = String.EMPTY)),
-      ExerciseFormViewModel.FormState(fields = fields.copy(setValues = emptyList())),
-      ExerciseFormViewModel.FormState(fields = fields.copy(restDuration = 0.minutes))
-        .apply { hasRest.update(true) },
-      ExerciseFormViewModel.FormState(fields = fields)
-        .apply { savingState = savingState.getAsSaving() },
-    ).forEachIndexed { i, fields ->
-      assertFalse(i.toString(), fields.canSave())
+      ExerciseFormViewModel.ExerciseForm(exercise.copy(name = String.EMPTY), listOf(set)),
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set.copy(unit = String.EMPTY))),
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf()),
+      ExerciseFormViewModel.ExerciseForm(exercise.copy(restDuration = 0.minutes), listOf(set))
+        .apply { restToggle.update(true) },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { isSubmitting = true },
+    ).forEachIndexed { i, form ->
+      assertFalse(i.toString(), form.isValid)
     }
   }
 
   @Test
   fun unsavedChanges() {
-    val fields = ExerciseFormFields(
+    val exercise = Exercise(
+      routineId = 0,
       name = "Exercise 1",
       restDuration = 3.minutes,
+    )
+    val set = ExerciseSet(
+      exerciseId = 0,
       unit = "Unit",
-      setValues = listOf(1, 2, 3),
-      hasTimer = false
+      value = 1,
+      valueType = ExerciseSet.ValueType.REPETITION,
     )
 
-    assertFalse(ExerciseFormViewModel.FormState(fields = fields).savingState.unsavedChanges)
+    assertFalse(ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).hasChanges)
 
     listOf(
-      ExerciseFormViewModel.FormState(fields = fields).apply { exerciseName.update("Update") },
-      ExerciseFormViewModel.FormState(fields = fields).apply { restDuration.update(0.minutes) },
-      ExerciseFormViewModel.FormState(fields = fields).apply { setUnit.update("Update") },
-      ExerciseFormViewModel.FormState(fields = fields).apply { addSetValue() },
-      ExerciseFormViewModel.FormState(fields = fields)
-        .apply { setValues.values.first().value.update(10) },
-      ExerciseFormViewModel.FormState(fields = fields).apply { hasTimer.update(true) },
-      ExerciseFormViewModel.FormState(fields = fields).apply { hasRest.update(false) },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { name.update("Update") },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set))
+        .apply { restDuration.update(0.minutes) },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { unit.update("Update") },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set))
+        .apply { sets.fields.add(sets.createField(0)) },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set))
+        .apply { sets.fields.first().value = 10 },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { timerToggle.update(true) },
+      ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { restToggle.update(false) },
     ).forEach {
-      assertTrue(it.savingState.unsavedChanges)
+      assertTrue(it.hasChanges)
     }
   }
 }

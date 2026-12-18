@@ -1,7 +1,7 @@
 package com.aamo.exercisetracker.tests.utility.viewmodels
 
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
 import com.aamo.exercisetracker.utility.viewmodels.ViewModelStateList
+import com.aamo.utility.extensions.ifElse
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue

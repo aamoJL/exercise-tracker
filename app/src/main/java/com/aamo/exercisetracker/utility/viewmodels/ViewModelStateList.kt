@@ -1,9 +1,9 @@
 package com.aamo.exercisetracker.utility.viewmodels
 
 import androidx.compose.runtime.mutableStateListOf
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
-import com.aamo.exercisetracker.utility.extensions.general.onNotNull
-import com.aamo.exercisetracker.utility.extensions.general.onTrue
+import com.aamo.utility.extensions.ifElse
+import com.aamo.utility.extensions.onNotNull
+import com.aamo.utility.extensions.onTrue
 import java.util.Collections
 
 class ViewModelStateList<T>(items: List<T> = emptyList()) {

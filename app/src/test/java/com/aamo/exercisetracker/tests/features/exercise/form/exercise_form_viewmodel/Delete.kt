@@ -13,22 +13,22 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
-@Suppress("HardCodedStringLiteral")
 class Delete : UnconfinedTest() {
   @OptIn(ExperimentalCoroutinesApi::class)
   @Test
   fun `deleteData called`() = runTest(UnconfinedTestDispatcher()) {
     var called: Exercise? = null
     val data = ExerciseWithSets(
-      exercise = Exercise(routineId = 1L, name = "Exercise 1"), sets = emptyList()
+      exercise = Exercise(id = 1, routineId = 1L), sets = emptyList()
     )
     val viewmodel = ExerciseFormViewModel(
       fetchData = { data },
       saveData = { TestCase.fail() },
-      deleteData = { called = it })
+      deleteData = { called = it },
+    )
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
     viewmodel.delete()

@@ -12,7 +12,7 @@ import org.robolectric.RobolectricTestRunner
 
 @Suppress("HardCodedStringLiteral")
 @RunWith(RobolectricTestRunner::class)
-class SaveRoutine() : DatabaseTest() {
+class SaveRoutine : DatabaseTest() {
   @Test
   fun `returns correct id when saved`() = runTest {
     val routine = Routine(name = "Routine 1")

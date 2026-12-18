@@ -30,14 +30,14 @@ class Save : UnconfinedTest() {
       deleteData = { TestCase.fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
     val newName = "New name"
     val newValue = 1
-    checkNotNull(viewmodel.formState.value).apply {
-      this.exerciseName.update(newName)
-      this.setValues.values.first().value.update(newValue)
+    checkNotNull(viewmodel.form.value).apply {
+      this.name.update(newName)
+      this.sets.fields.first().value = newValue
     }
 
     val expected = data.copy(

@@ -3,7 +3,7 @@ package com.aamo.exercisetracker.tests.features.progress_tracking.list.tracked_p
 import com.aamo.exercisetracker.database.entities.TrackedProgress
 import com.aamo.exercisetracker.features.progress_tracking.list.TrackedProgressListScreenViewModel
 import com.aamo.exercisetracker.test_utility.ui.rules.UnconfinedTest
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
 import junit.framework.TestCase.assertTrue

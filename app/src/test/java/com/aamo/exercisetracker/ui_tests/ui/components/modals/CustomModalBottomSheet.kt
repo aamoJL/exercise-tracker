@@ -9,7 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import com.aamo.exercisetracker.MainActivity
 import com.aamo.exercisetracker.test_utility.ui.TestTags
 import com.aamo.exercisetracker.ui.components.modals.CustomModalBottomSheet
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

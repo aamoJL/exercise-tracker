@@ -2,7 +2,7 @@ package com.aamo.exercisetracker.tests.features.progress_tracking.form.tracked_p
 
 import com.aamo.exercisetracker.features.progress_tracking.form.TrackedProgressFormViewModel
 import com.aamo.exercisetracker.features.progress_tracking.form.models.TrackedProgressFormFields
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue

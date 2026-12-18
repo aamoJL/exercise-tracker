@@ -11,8 +11,8 @@ import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.aamo.exercisetracker.utility.extensions.general.onFalse
 import com.aamo.exercisetracker.utility.tags.DebugTag
+import com.aamo.utility.extensions.onFalse
 
 interface IStopwatchTimerService {
   fun start(startTime: Long) {}

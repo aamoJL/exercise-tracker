@@ -1,4 +1,4 @@
-package com.aamo.exercisetracker.utility.extensions.navigation
+package com.aamo.utility.extensions
 
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute

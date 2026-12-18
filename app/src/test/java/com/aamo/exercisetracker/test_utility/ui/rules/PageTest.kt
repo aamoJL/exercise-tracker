@@ -24,8 +24,8 @@ import com.aamo.exercisetracker.database.entities.TrackedProgressValue
 import com.aamo.exercisetracker.database.entities.TrackedProgressWithValues
 import com.aamo.exercisetracker.features.exercise.form.use_cases.fetchExercise
 import com.aamo.exercisetracker.test_utility.ui.extensions.waitForDisplayed
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
 import com.aamo.exercisetracker.utility.tags.UITag
+import com.aamo.utility.extensions.EMPTY
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import org.junit.After

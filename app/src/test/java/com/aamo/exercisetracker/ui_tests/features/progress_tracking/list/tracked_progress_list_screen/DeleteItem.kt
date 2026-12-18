@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.ui_tests.features.progress_tracking.list.tracked_progress_list_screen
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -28,7 +27,6 @@ class DeleteItem : PageTest() {
     waitForLoading()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `delete item`() = runTest {
     rule.onNodeWithContentDescription(getString(R.string.cd_delete_tracked_progress))

@@ -3,7 +3,7 @@ package com.aamo.exercisetracker.tests.features.routine.form.routine_form_viewmo
 import com.aamo.exercisetracker.features.routine.form.RoutineFormViewModel
 import com.aamo.exercisetracker.features.routine.form.models.RoutineFormFields
 import com.aamo.exercisetracker.utility.extensions.date.Day
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue
 import org.junit.Test

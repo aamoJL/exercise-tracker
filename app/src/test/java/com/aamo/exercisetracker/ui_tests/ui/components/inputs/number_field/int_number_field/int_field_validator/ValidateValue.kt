@@ -17,7 +17,7 @@ class ValidateValue {
       Int.MIN_VALUE to "-2147483648",
     )
 
-    inputOutputs.forEach { (input, output) ->
+    inputOutputs.forEach { [input, output] ->
       var text: String? = null
       assertTrue(IntFieldValidator.onValid(value = input) { text = it })
       Assert.assertEquals(output, text)

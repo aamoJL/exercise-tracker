@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.ui_tests.features.progress_tracking.records.tracked_progress_record_list_screen
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -35,7 +34,6 @@ class DeleteRecord : PageTest() {
     waitForLoading()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `delete dialog confirm`() = runTest {
     rule.onNodeWithText(SimpleDateFormat.getDateInstance().format(record.addedDate)).assertExists()
@@ -51,7 +49,6 @@ class DeleteRecord : PageTest() {
       .waitForNotDisplayed().assertDoesNotExist()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `delete dialog cancel`() = runTest {
     rule.onNodeWithText(SimpleDateFormat.getDateInstance().format(record.addedDate)).assertExists()

@@ -1,8 +1,8 @@
 package com.aamo.exercisetracker.ui.components.inputs.number_field
 
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
-import com.aamo.exercisetracker.utility.extensions.general.isValidIntegerString
-import com.aamo.exercisetracker.utility.extensions.general.letIf
+import com.aamo.utility.extensions.EMPTY
+import com.aamo.utility.extensions.isValidIntegerPattern
+import com.aamo.utility.extensions.letIf
 
 data object IntFieldValidator : FieldValidator<Int> {
   override fun onValid(text: String, onValid: (value: Int, text: String) -> Unit) {
@@ -18,7 +18,7 @@ data object IntFieldValidator : FieldValidator<Int> {
   }
 
   private fun getValueFromText(text: String): Int? {
-    if (!text.isValidIntegerString()) return null
+    if (!text.isValidIntegerPattern()) return null
 
     return when (text) {
       String.EMPTY -> 0

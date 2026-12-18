@@ -10,7 +10,7 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import androidx.room3.Relation
 import com.aamo.exercisetracker.utility.extensions.date.Day
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 
 @Entity(tableName = "routine")
 data class Routine(

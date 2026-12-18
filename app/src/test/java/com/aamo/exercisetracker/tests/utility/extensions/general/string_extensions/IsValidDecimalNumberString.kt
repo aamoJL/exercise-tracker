@@ -1,6 +1,6 @@
 package com.aamo.exercisetracker.tests.utility.extensions.general.string_extensions
 
-import com.aamo.exercisetracker.utility.extensions.general.isValidDecimalNumberString
+import com.aamo.utility.extensions.isValidDecimalNumberString
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue
 import org.junit.Test

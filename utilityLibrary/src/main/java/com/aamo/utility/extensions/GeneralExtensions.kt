@@ -1,4 +1,6 @@
-package com.aamo.exercisetracker.utility.extensions.general
+@file:Suppress("unused", "HardCodedStringLiteral")
+
+package com.aamo.utility.extensions
 
 import org.jetbrains.annotations.NotNull
 

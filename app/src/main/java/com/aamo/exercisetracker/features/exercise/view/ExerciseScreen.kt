@@ -59,12 +59,12 @@ import com.aamo.exercisetracker.services.ICountdownTimerService
 import com.aamo.exercisetracker.ui.components.LoadingScreen
 import com.aamo.exercisetracker.ui.components.inputs.BackNavigationIconButton
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
-import com.aamo.exercisetracker.utility.extensions.general.onNotNull
-import com.aamo.exercisetracker.utility.extensions.general.onNull
 import com.aamo.exercisetracker.utility.viewmodels.BasicTimer
 import com.aamo.exercisetracker.utility.viewmodels.CountdownTimer
 import com.aamo.exercisetracker.utility.viewmodels.ITimer
 import com.aamo.exercisetracker.utility.viewmodels.ViewModelState
+import com.aamo.utility.extensions.onNotNull
+import com.aamo.utility.extensions.onNull
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow

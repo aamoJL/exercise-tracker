@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Exercise Tracker"
 include(":app")
+include(":utilityLibrary")

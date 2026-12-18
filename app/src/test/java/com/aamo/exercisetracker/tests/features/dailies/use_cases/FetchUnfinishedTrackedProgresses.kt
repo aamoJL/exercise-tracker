@@ -24,21 +24,20 @@ class FetchUnfinishedTrackedProgresses : DatabaseTest() {
         trackedProgressDao.upsert(
           TrackedProgressValue(progressId = id, addedDate = Date(currentTimeMillis))
         )
-        it.copy(id = id)
       }
     }
     val unfinishedProgress = TrackedProgress(name = "Unfinished Progress", intervalWeeks = 1).let {
       trackedProgressDao.upsert(it).let { id -> it.copy(id = id) }
     }
     TrackedProgress(name = "Unscheduled Progress", intervalWeeks = 0).also {
-      trackedProgressDao.upsert(it).let { id -> it.copy(id = id) }
+      trackedProgressDao.upsert(it)
     }
 
     val result = fetchUnfinishedTrackedProgressesFlow(
       dao = trackedProgressDao, currentTimeMillis = currentTimeMillis
     ).first()
 
-    assertEquals(result.size, 1)
+    assertEquals(1, result.size)
     assertEquals(result[0], unfinishedProgress)
   }
 }

@@ -28,10 +28,10 @@ class Init : UnconfinedTest() {
       ExerciseFormViewModel(fetchData = { data }, saveData = { fail() }, deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertTrue(uiState.isNew)
   }
 
@@ -44,10 +44,10 @@ class Init : UnconfinedTest() {
       ExerciseFormViewModel(fetchData = { data }, saveData = { fail() }, deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertFalse(uiState.isNew)
   }
 
@@ -68,17 +68,17 @@ class Init : UnconfinedTest() {
 
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val formState = checkNotNull(viewmodel.formState.value)
-    assertEquals(data.exercise.name, formState.exerciseName.value)
-    assertEquals(data.exercise.restDuration, formState.restDuration.value)
-    assertEquals(data.sets.first().unit, formState.setUnit.value)
-    assertEquals(data.sets.map { it.value }, formState.setValues.values.map { it.value.value })
+    val form = checkNotNull(viewmodel.form.value)
+    assertEquals(data.exercise.name, form.name.value)
+    assertEquals(data.exercise.restDuration, form.restDuration.value)
+    assertEquals(data.sets.first().unit, form.unit.value)
+    assertEquals(data.sets.map { it.value }, form.sets.fields.map { it.value })
     assertEquals(
-      data.sets.first().valueType == ExerciseSet.ValueType.COUNTDOWN, formState.hasTimer.value
+      data.sets.first().valueType == ExerciseSet.ValueType.COUNTDOWN, form.timerToggle.value
     )
-    assertEquals(data.exercise.restDuration > 0.seconds, formState.hasRest.value)
+    assertEquals(data.exercise.restDuration > 0.seconds, form.restToggle.value)
   }
 }

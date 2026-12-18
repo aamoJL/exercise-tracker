@@ -3,7 +3,7 @@
 package com.aamo.exercisetracker.ui_tests.ui.components.inputs.number_field.int_number_field.int_field_validator
 
 import com.aamo.exercisetracker.ui.components.inputs.number_field.IntFieldValidator
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
@@ -26,7 +26,7 @@ class ValidateText {
       "-" to ("-" to 0),
     )
 
-    inputOutputs.forEach { (input, output) ->
+    inputOutputs.forEach { [input, output] ->
       var value: Int? = null
       var text: String? = null
 

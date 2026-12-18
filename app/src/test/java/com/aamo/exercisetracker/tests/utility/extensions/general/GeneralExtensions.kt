@@ -2,14 +2,14 @@
 
 package com.aamo.exercisetracker.tests.utility.extensions.general
 
-import com.aamo.exercisetracker.utility.extensions.general.applyIf
-import com.aamo.exercisetracker.utility.extensions.general.equalsAny
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
-import com.aamo.exercisetracker.utility.extensions.general.letIf
-import com.aamo.exercisetracker.utility.extensions.general.onFalse
-import com.aamo.exercisetracker.utility.extensions.general.onNotNull
-import com.aamo.exercisetracker.utility.extensions.general.onNull
-import com.aamo.exercisetracker.utility.extensions.general.onTrue
+import com.aamo.utility.extensions.applyIf
+import com.aamo.utility.extensions.equalsAny
+import com.aamo.utility.extensions.ifElse
+import com.aamo.utility.extensions.letIf
+import com.aamo.utility.extensions.onFalse
+import com.aamo.utility.extensions.onNotNull
+import com.aamo.utility.extensions.onNull
+import com.aamo.utility.extensions.onTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

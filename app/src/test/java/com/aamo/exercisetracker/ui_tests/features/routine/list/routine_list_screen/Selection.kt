@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.ui_tests.features.routine.list.routine_list_screen
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -44,7 +43,6 @@ class Selection : PageTest() {
     rule.onNodeWithText(getString(R.string.x_count_selected, 1)).assertDoesNotExist()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `deselected when deleted`() = runTest {
     rule.onNodeWithText(getString(R.string.ph_search)).assertExists()

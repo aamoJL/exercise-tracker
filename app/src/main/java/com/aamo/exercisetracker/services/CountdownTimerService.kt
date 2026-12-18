@@ -14,9 +14,9 @@ import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.aamo.exercisetracker.utility.extensions.general.onFalse
-import com.aamo.exercisetracker.utility.extensions.general.onTrue
 import com.aamo.exercisetracker.utility.tags.DebugTag
+import com.aamo.utility.extensions.onFalse
+import com.aamo.utility.extensions.onTrue
 import kotlin.time.Duration
 
 interface ICountdownTimerService {

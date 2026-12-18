@@ -14,7 +14,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.ExperimentalTime
 
 @Suppress("HardCodedStringLiteral")
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -77,7 +76,6 @@ class CancelStopwatch {
     TestCase.assertTrue(bgCancelled)
   }
 
-  @OptIn(ExperimentalTime::class)
   @Test
   fun `final duration does not change`() = runTest(UnconfinedTestDispatcher()) {
     val start = 10.seconds.inWholeMilliseconds

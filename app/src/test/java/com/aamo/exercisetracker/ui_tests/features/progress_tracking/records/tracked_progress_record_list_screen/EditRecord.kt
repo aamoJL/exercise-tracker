@@ -1,6 +1,5 @@
 package com.aamo.exercisetracker.ui_tests.features.progress_tracking.records.tracked_progress_record_list_screen
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -36,7 +35,6 @@ class EditRecord : PageTest() {
     waitForLoading()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `edit dialog confirm`() = runTest {
     rule.onNodeWithText(SimpleDateFormat.getDateInstance().format(record.addedDate)).assertExists()
@@ -57,7 +55,6 @@ class EditRecord : PageTest() {
     rule.onNodeWithText(newValue.toString(), substring = true).assertExists()
   }
 
-  @OptIn(ExperimentalTestApi::class)
   @Test
   fun `edit dialog cancel`() = runTest {
     rule.onNodeWithText(SimpleDateFormat.getDateInstance().format(record.addedDate)).assertExists()

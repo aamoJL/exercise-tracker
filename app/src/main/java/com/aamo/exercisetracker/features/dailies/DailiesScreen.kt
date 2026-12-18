@@ -72,8 +72,8 @@ import com.aamo.exercisetracker.ui.components.LoadingScreen
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.Day
 import com.aamo.exercisetracker.utility.extensions.date.getLocalDayOrder
-import com.aamo.exercisetracker.utility.extensions.general.applyIf
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
+import com.aamo.utility.extensions.applyIf
+import com.aamo.utility.extensions.ifElse
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn

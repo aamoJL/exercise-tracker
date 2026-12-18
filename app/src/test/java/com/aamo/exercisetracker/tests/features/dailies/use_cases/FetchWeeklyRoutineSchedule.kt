@@ -40,7 +40,6 @@ class FetchWeeklyRoutineSchedule : DatabaseTest() {
             }.time // Tuesday
           )
         )
-        it.copy(id = id)
       }
     }
 
@@ -50,7 +49,7 @@ class FetchWeeklyRoutineSchedule : DatabaseTest() {
       weekDays = listOf(Day.MONDAY, Day.TUESDAY, Day.WEDNESDAY)
     ).first()
 
-    assertEquals(result.size, 3)
+    assertEquals(3, result.size)
     assert(result[0].isEmpty())
 
     assertEquals(

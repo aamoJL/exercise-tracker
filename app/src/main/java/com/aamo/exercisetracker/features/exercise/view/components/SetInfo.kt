@@ -22,7 +22,7 @@ import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.database.entities.ExerciseSet
 import com.aamo.exercisetracker.ui.components.HorizontalDividerLabel
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
+import com.aamo.utility.extensions.ifElse
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds

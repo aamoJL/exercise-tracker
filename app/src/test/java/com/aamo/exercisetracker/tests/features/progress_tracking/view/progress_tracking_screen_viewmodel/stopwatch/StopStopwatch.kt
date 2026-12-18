@@ -17,7 +17,6 @@ import org.junit.Test
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.ExperimentalTime
 
 @Suppress("HardCodedStringLiteral")
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -78,7 +77,6 @@ class StopStopwatch {
     TestCase.assertTrue(bgCancelled)
   }
 
-  @OptIn(ExperimentalTime::class)
   @Test
   fun `final duration is correct`() = runTest(UnconfinedTestDispatcher()) {
     val start = 0L

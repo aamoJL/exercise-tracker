@@ -16,7 +16,7 @@ import androidx.compose.ui.test.performTextReplacement
 import com.aamo.exercisetracker.test_utility.ui.TestTags
 import com.aamo.exercisetracker.ui.components.inputs.number_field.IntFieldValidator
 import com.aamo.exercisetracker.ui.components.inputs.number_field.NumberField
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -110,7 +110,7 @@ class SetText {
       "0-2" to ("-2" to -2),
     )
 
-    inputOutputs.forEach { (input, outputs) ->
+    inputOutputs.forEach { [input, outputs] ->
       replaceText(input)
       assertText(outputs.first)
       assertValue(outputs.second)

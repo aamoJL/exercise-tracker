@@ -33,8 +33,8 @@ import com.aamo.exercisetracker.features.routine.list.RoutineListScreen
 import com.aamo.exercisetracker.features.routine.list.routineListScreen
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.Day
-import com.aamo.exercisetracker.utility.extensions.general.onFalse
-import com.aamo.exercisetracker.utility.extensions.navigation.destinationEquals
+import com.aamo.utility.extensions.destinationEquals
+import com.aamo.utility.extensions.onFalse
 import kotlinx.serialization.Serializable
 
 @Serializable

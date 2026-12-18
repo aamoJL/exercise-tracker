@@ -17,8 +17,8 @@ import com.aamo.exercisetracker.database.entities.Routine
 import com.aamo.exercisetracker.database.entities.RoutineSchedule
 import com.aamo.exercisetracker.database.entities.RoutineWithExerciseProgresses
 import com.aamo.exercisetracker.database.entities.RoutineWithSchedule
-import com.aamo.exercisetracker.utility.extensions.general.letIf
-import com.aamo.exercisetracker.utility.extensions.general.onNull
+import com.aamo.utility.extensions.letIf
+import com.aamo.utility.extensions.onNull
 import kotlinx.coroutines.flow.Flow
 
 data class RoutineScheduleIds(val routineId: Long, val scheduleId: Long?)

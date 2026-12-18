@@ -20,7 +20,7 @@ import com.aamo.exercisetracker.database.entities.RoutineSchedule
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.Day
 import com.aamo.exercisetracker.utility.extensions.date.getLocalDayOrder
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
+import com.aamo.utility.extensions.ifElse
 import java.util.Calendar
 
 @Composable

@@ -10,7 +10,7 @@ import androidx.compose.ui.test.performClick
 import com.aamo.exercisetracker.MainActivity
 import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.ui.components.modals.DeleteDialog
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule

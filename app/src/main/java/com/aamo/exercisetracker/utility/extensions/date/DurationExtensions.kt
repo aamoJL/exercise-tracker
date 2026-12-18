@@ -1,12 +1,9 @@
 package com.aamo.exercisetracker.utility.extensions.date
 
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
-import com.aamo.exercisetracker.utility.extensions.general.letIf
+import com.aamo.utility.extensions.EMPTY
+import com.aamo.utility.extensions.letIf
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Returns duration in 00:00 format
@@ -32,9 +29,3 @@ fun Duration.toClockString(
 
 val Int.weeks: Duration
   get() = this.days * 7
-
-data class DurationSegments(val seconds: Int, val minutes: Int, val hours: Int) {
-  fun toDuration(): Duration {
-    return seconds.seconds + minutes.minutes + hours.hours
-  }
-}

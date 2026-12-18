@@ -1,6 +1,6 @@
 package com.aamo.exercisetracker.tests.utility.extensions.general.string_extensions
 
-import com.aamo.exercisetracker.utility.extensions.general.trimFirst
+import com.aamo.utility.extensions.trimFirst
 import org.junit.Test
 
 class TrimFirst {

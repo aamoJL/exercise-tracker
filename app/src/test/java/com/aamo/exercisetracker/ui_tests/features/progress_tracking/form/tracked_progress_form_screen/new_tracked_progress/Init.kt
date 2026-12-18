@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onNodeWithText
 import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.test_utility.ui.extensions.assertEditableText
 import com.aamo.exercisetracker.test_utility.ui.rules.PageTest
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test

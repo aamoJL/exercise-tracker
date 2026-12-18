@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.features.progress_tracking.view.models.ProgressTrackingTrackedProgressModel
 import com.aamo.exercisetracker.utility.extensions.date.toClockString
-import com.aamo.exercisetracker.utility.extensions.general.ifElse
-import com.aamo.exercisetracker.utility.extensions.general.trimFirst
+import com.aamo.utility.extensions.ifElse
+import com.aamo.utility.extensions.trimFirst
 import ir.ehsannarmani.compose_charts.LineChart
 import ir.ehsannarmani.compose_charts.extensions.format
 import ir.ehsannarmani.compose_charts.models.DrawStyle

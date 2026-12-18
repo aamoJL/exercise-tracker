@@ -10,7 +10,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.aamo.exercisetracker.test_utility.ui.TestTags
 import com.aamo.exercisetracker.ui.components.inputs.HorizontalRadioButton
-import com.aamo.exercisetracker.utility.extensions.general.EMPTY
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase
 import org.junit.Rule
 import org.junit.Test
@@ -61,10 +61,10 @@ class HorizontalRadioButton {
     var called = false
     rule.setContent {
       HorizontalRadioButton(
-        title = String.Companion.EMPTY,
+        title = String.EMPTY,
         selected = false,
         onSelect = { called = true },
-        modifier = Modifier.Companion.testTag(TestTags.NODE.name)
+        modifier = Modifier.testTag(TestTags.NODE.name)
       )
     }
 

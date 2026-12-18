@@ -20,7 +20,7 @@ class CalendarExtensions {
   @Test
   fun `getByDayNumber returns correct day`() {
     (1..7).forEach { i ->
-      assertEquals(Day.entries[i - 1], Day.Companion.getByDayNumber(i))
+      assertEquals(Day.entries[i - 1], Day.getByDayNumber(i))
     }
   }
 

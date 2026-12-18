@@ -106,7 +106,7 @@ class SetValue {
       Int.MIN_VALUE to "-2147483648",
     )
 
-    inputOutputs.forEach { (input, output) ->
+    inputOutputs.forEach { [input, output] ->
       value = input
       assertText(output)
     }

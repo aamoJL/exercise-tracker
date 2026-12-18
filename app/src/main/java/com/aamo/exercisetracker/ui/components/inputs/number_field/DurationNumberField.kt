@@ -1,5 +1,6 @@
 package com.aamo.exercisetracker.ui.components.inputs.number_field
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -26,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aamo.exercisetracker.R
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
-import com.aamo.exercisetracker.utility.extensions.date.DurationSegments
 import com.aamo.exercisetracker.utility.extensions.form.HideZero
 import kotlin.math.max
 import kotlin.time.Duration
@@ -98,7 +98,16 @@ fun DurationNumberField(
     }
   }
 
-  Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    modifier = modifier.background(
+      color = colors.containerColor(
+        enabled = enabled,
+        isError = false,
+        focused = false,
+      )
+    ),
+  ) {
     if (hours.enabled) {
       NumberField(
         enabled = enabled,
@@ -197,6 +206,12 @@ private fun getDurationSegments(
   return DurationSegments(
     seconds = seconds.toInt(), minutes = minutes.toInt(), hours = hours.toInt()
   )
+}
+
+data class DurationSegments(val seconds: Int, val minutes: Int, val hours: Int) {
+  fun toDuration(): Duration {
+    return seconds.seconds + minutes.minutes + hours.hours
+  }
 }
 
 @Preview
