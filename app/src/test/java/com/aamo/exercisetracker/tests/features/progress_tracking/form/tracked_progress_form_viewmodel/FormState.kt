@@ -1,7 +1,8 @@
 package com.aamo.exercisetracker.tests.features.progress_tracking.form.tracked_progress_form_viewmodel
 
+import com.aamo.exercisetracker.database.entities.TrackedProgress
 import com.aamo.exercisetracker.features.progress_tracking.form.TrackedProgressFormViewModel
-import com.aamo.exercisetracker.features.progress_tracking.form.models.TrackedProgressFormFields
+import com.aamo.exercisetracker.features.progress_tracking.form.models.ProgressType
 import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
@@ -15,117 +16,107 @@ import kotlin.time.Duration.Companion.seconds
 class FormState {
   @Test
   fun canSave() {
-    val fields = TrackedProgressFormFields(
+    val model = TrackedProgress(
+      id = 0,
       name = "Progress 1",
-      weeklyInterval = 1,
-      type = TrackedProgressFormFields.ProgressType.REPETITION,
-      progressValueUnit = "Unit",
-      timerDuration = 4.minutes
+      intervalWeeks = 1,
+      unit = "Unit",
+      hasStopWatch = false,
+      timerTime = 4.minutes.inWholeMilliseconds
     )
 
-    assertTrue(TrackedProgressFormViewModel.FormState(fields = fields).canSave())
+    assertTrue(TrackedProgressFormViewModel.TrackedProgressForm(model).isValid)
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields.copy(weeklyInterval = 0)).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(model.copy(intervalWeeks = 0)).isValid
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields.copy(progressValueUnit = String.EMPTY))
-        .canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(model.copy(unit = String.EMPTY)).isValid
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(
-        fields = fields.copy(
-          type = TrackedProgressFormFields.ProgressType.REPETITION, timerDuration = null
-        )
-      ).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(model.copy(timerTime = null)).isValid
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(
-        fields = fields.copy(
-          type = TrackedProgressFormFields.ProgressType.STOPWATCH, timerDuration = null
-        )
-      ).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(
+        model.copy(hasStopWatch = true, timerTime = null)
+      ).isValid
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(
-        fields = fields.copy(
-          type = TrackedProgressFormFields.ProgressType.TIMER, timerDuration = 1.minutes
-        )
-      ).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(
+        model.copy(timerTime = 1.minutes.inWholeMilliseconds)
+      ).isValid
     )
 
     assertFalse(
-      TrackedProgressFormViewModel.FormState(fields = fields.copy(name = String.EMPTY)).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(model.copy(name = String.EMPTY)).isValid
     )
     assertFalse(
-      TrackedProgressFormViewModel.FormState(
-        fields = fields.copy(
-          type = TrackedProgressFormFields.ProgressType.TIMER, timerDuration = 0.seconds
-        )
-      ).canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(
+        model.copy(timerTime = 0.seconds.inWholeMilliseconds)
+      ).isValid
     )
     assertFalse(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
-        savingState = savingState.getAsSaving()
-      }.canSave()
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply { isSubmitting = true }.isValid
     )
   }
 
   @Test
   fun unsavedChanges() {
-    val fields = TrackedProgressFormFields(
+    val model = TrackedProgress(
+      id = 0,
       name = "Progress 1",
-      weeklyInterval = 1,
-      type = TrackedProgressFormFields.ProgressType.REPETITION,
-      progressValueUnit = "Unit",
-      timerDuration = 4.minutes
+      intervalWeeks = 1,
+      unit = "Unit",
+      hasStopWatch = false,
+      timerTime = 4.minutes.inWholeMilliseconds
     )
 
-    assertFalse(TrackedProgressFormViewModel.FormState(fields = fields).savingState.unsavedChanges)
+    assertFalse(TrackedProgressFormViewModel.TrackedProgressForm(model).hasChanges)
 
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
-        progressName.update("New name")
-      }.savingState.unsavedChanges
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply {
+        name.update("New name")
+      }.hasChanges
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
-        weeklyInterval.update(2)
-      }.savingState.unsavedChanges
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply {
+        intervalWeeks.update(2)
+      }.hasChanges
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
-        progressType.update(TrackedProgressFormFields.ProgressType.STOPWATCH)
-      }.savingState.unsavedChanges
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply {
+        progressType.update(ProgressType.STOPWATCH)
+      }.hasChanges
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
-        progressValueUnit.update("New unit")
-      }.savingState.unsavedChanges
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply {
+        unit.update("New unit")
+      }.hasChanges
     )
     assertTrue(
-      TrackedProgressFormViewModel.FormState(fields = fields).apply {
+      TrackedProgressFormViewModel.TrackedProgressForm(model).apply {
         timerDuration.update(2.minutes)
-      }.savingState.unsavedChanges
+      }.hasChanges
     )
   }
 
   @Test
-  fun `progress type change changes timer duration if type is not timer`() {
-    val formState = TrackedProgressFormViewModel.FormState(
-      fields = TrackedProgressFormFields(
-        name = "Progress 1",
-        weeklyInterval = 1,
-        type = TrackedProgressFormFields.ProgressType.TIMER,
-        progressValueUnit = "Unit",
-        timerDuration = 4.minutes
-      )
+  fun `progress type change disables timerDuration if type is not timer`() {
+    val model = TrackedProgress(
+      id = 0,
+      name = "Progress 1",
+      intervalWeeks = 1,
+      unit = "Unit",
+      hasStopWatch = false,
+      timerTime = 4.minutes.inWholeMilliseconds
     )
 
-    assertTrue(formState.timerDuration.value > 0.seconds)
-    assertEquals(TrackedProgressFormFields.ProgressType.TIMER, formState.progressType.value)
+    val form = TrackedProgressFormViewModel.TrackedProgressForm(model = model)
 
-    formState.progressType.update(TrackedProgressFormFields.ProgressType.REPETITION)
-    assertEquals(0.seconds, formState.timerDuration.value)
-    assertNotEquals(TrackedProgressFormFields.ProgressType.TIMER, formState.progressType.value)
+    assertTrue(form.timerDuration.enabled)
+    assertEquals(ProgressType.TIMER, form.progressType.value)
+
+    form.progressType.update(ProgressType.REPETITION)
+    assertFalse(form.timerDuration.enabled)
+    assertNotEquals(ProgressType.TIMER, form.progressType.value)
   }
 }

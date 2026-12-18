@@ -25,7 +25,7 @@ open class TextBasedFieldState<T>(
   val state = TextFieldState(initialText = initText)
   override val value by derivedStateOf { valueConversion(state.text.toString()) }
 
-  override val isChanged by derivedStateOf { state.text.toString() != initText }
+  override val isChanged by derivedStateOf { state.text.toString() != initText || enabled != initEnabled }
   override val isValid by derivedStateOf { valueValidators.all { it.validate(value) } }
   override val errors: List<@Composable (() -> String)> by derivedStateOf {
     valueValidators.filter { it.validate(value) }.map { it.error }

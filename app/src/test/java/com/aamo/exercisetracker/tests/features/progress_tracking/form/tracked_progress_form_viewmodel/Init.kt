@@ -2,7 +2,7 @@ package com.aamo.exercisetracker.tests.features.progress_tracking.form.tracked_p
 
 import com.aamo.exercisetracker.database.entities.TrackedProgress
 import com.aamo.exercisetracker.features.progress_tracking.form.TrackedProgressFormViewModel
-import com.aamo.exercisetracker.features.progress_tracking.form.models.TrackedProgressFormFields
+import com.aamo.exercisetracker.features.progress_tracking.form.models.ProgressType
 import com.aamo.exercisetracker.test_utility.ui.rules.UnconfinedTest
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
@@ -29,10 +29,10 @@ class Init : UnconfinedTest() {
       deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertTrue(uiState.isNew)
   }
 
@@ -45,10 +45,10 @@ class Init : UnconfinedTest() {
       deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertFalse(uiState.isNew)
   }
 
@@ -68,14 +68,14 @@ class Init : UnconfinedTest() {
       deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
-    assertEquals(data.name, uiState.progressName.value)
-    assertEquals(data.intervalWeeks, uiState.weeklyInterval.value)
-    assertEquals(data.unit, uiState.progressValueUnit.value)
-    assertEquals(TrackedProgressFormFields.ProgressType.STOPWATCH, uiState.progressType.value)
+    val uiState = checkNotNull(viewmodel.form.value)
+    assertEquals(data.name, uiState.name.value)
+    assertEquals(data.intervalWeeks, uiState.intervalWeeks.value)
+    assertEquals(data.unit, uiState.unit.value)
+    assertEquals(ProgressType.STOPWATCH, uiState.progressType.value)
     assertEquals(data.timerTime!!.milliseconds, uiState.timerDuration.value)
   }
 }

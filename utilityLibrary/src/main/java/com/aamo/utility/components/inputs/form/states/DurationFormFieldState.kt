@@ -21,7 +21,6 @@ open class DurationFormFieldState(
   outputTransformation: OutputTransformation? = null,
 ) : FieldState<Duration>(initEnabled = initEnabled) {
   override var enabled: Boolean = super.enabled
-    get() = hoursState.enabled
     set(value) {
       hoursState.enabled = value
       minutesState.enabled = value
@@ -59,7 +58,7 @@ open class DurationFormFieldState(
     hoursState.value.hours + minutesState.value.minutes + secondsState.value.seconds
   }
 
-  override val isChanged by derivedStateOf { value != initValue }
+  override val isChanged by derivedStateOf { value != initValue || enabled != initEnabled }
   override val isValid by derivedStateOf { valueValidators.all { it.validate(value) } }
   override val errors: List<@Composable (() -> String)> by derivedStateOf {
     valueValidators.filter { !it.validate(value) }.map { it.error }

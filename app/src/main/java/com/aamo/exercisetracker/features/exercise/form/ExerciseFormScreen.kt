@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.input.insert
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -21,28 +22,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -69,6 +62,7 @@ import com.aamo.exercisetracker.ui.components.LoadingScreen
 import com.aamo.exercisetracker.ui.components.inputs.BackNavigationIconButton
 import com.aamo.exercisetracker.ui.components.inputs.LabelledCheckBox
 import com.aamo.exercisetracker.ui.components.inputs.LoadingIconButton
+import com.aamo.exercisetracker.ui.components.inputs.duration_field.DurationField
 import com.aamo.exercisetracker.ui.components.inputs.text_field.borderlessTextFieldColors
 import com.aamo.exercisetracker.ui.components.modals.DeleteDialog
 import com.aamo.exercisetracker.ui.components.modals.UnsavedDialog
@@ -79,7 +73,7 @@ import com.aamo.utility.components.inputs.form.Form
 import com.aamo.utility.components.inputs.form.inputs.FormField
 import com.aamo.utility.components.inputs.form.states.DurationFormFieldState
 import com.aamo.utility.components.inputs.form.states.TextFormFieldState
-import com.aamo.utility.components.inputs.form.transforms.hideZero
+import com.aamo.utility.components.inputs.form.transforms.hideDisabled
 import com.aamo.utility.components.inputs.form.validators.IntValidator
 import com.aamo.utility.components.inputs.form.validators.TextValidator
 import com.aamo.utility.components.inputs.form.validators.Validator
@@ -88,11 +82,11 @@ import com.aamo.utility.extensions.ifElse
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -112,49 +106,41 @@ class ExerciseFormViewModel(
       initValue = exercise.name,
       valueValidators = arrayOf(TextValidator.required()),
     )
-    @Field val restDuration = DurationFormFieldState(
+    @Field val restDuration: DurationFormFieldState = DurationFormFieldState(
       initEnabled = exercise.restDuration > 0.seconds,
       initValue = exercise.restDuration,
       valueValidators = arrayOf(
         Validator({ it > 0.seconds }) { stringResource(com.aamo.utility.R.string.input_error_required) },
       ),
-      outputTransformation = hideZero,
+      outputTransformation = {
+        hideDisabled(restDuration.enabled)
+        if (this.length == 1) insert(0, "0")
+      },
     )
-    @Field val unit = TextFormFieldState(
+    @Field val unit: TextFormFieldState = TextFormFieldState(
       initEnabled = sets.firstOrNull()?.valueType != ExerciseSet.ValueType.COUNTDOWN,
       initValue = sets.firstOrNull()?.unit ?: String.EMPTY,
-      valueValidators = arrayOf(TextValidator.required())
-    )
+      valueValidators = arrayOf(TextValidator.required()),
+      outputTransformation = {
+        hideDisabled(unit.enabled)
+      })
     @Field val sets = ExerciseSetFormFieldStateList(
       initValues = sets.map { it.value },
       valueValidators = arrayOf(IntValidator.required()),
     )
     var timerToggle: ViewModelState<Boolean> = ViewModelState(!unit.enabled).onChange {
       unit.enabled = !it
-      if (it) {
-        _previousUnit = unit.value
-        unit.update(String.EMPTY)
-      }
-      else unit.update(_previousUnit)
     }
     var restToggle: ViewModelState<Boolean> = ViewModelState(restDuration.enabled).onChange {
       restDuration.enabled = it
-      if (it) restDuration.update(_previousRestDuration)
-      else {
-        _previousRestDuration = restDuration.value
-        restDuration.update(0.seconds)
-      }
     }
 
     val isNew = exercise.id == 0L
 
-    private var _previousRestDuration = this.restDuration.value
-    private var _previousUnit = this.unit.value
-
     fun getExercise(): Exercise {
       return exercise.copy(
         name = name.value,
-        restDuration = restDuration.value,
+        restDuration = if (restDuration.enabled) restDuration.value else 0.milliseconds,
       )
     }
 
@@ -163,7 +149,7 @@ class ExerciseFormViewModel(
         ExerciseSet(
           exerciseId = exercise.id,
           value = field.value,
-          unit = unit.value,
+          unit = if (unit.enabled) unit.value else String.EMPTY,
           valueType = if (timerToggle.value) ExerciseSet.ValueType.COUNTDOWN else ExerciseSet.ValueType.REPETITION
         )
       }
@@ -434,90 +420,11 @@ private fun ExerciseInfo(
             )
             DurationField(
               fieldState = form.restDuration,
+              shape = RectangleShape,
+              colors = borderlessTextFieldColors(),
               modifier = Modifier.padding(4.dp),
             )
           }
-        }
-      }
-    }
-  }
-}
-
-@Composable
-fun DurationField(
-  fieldState: DurationFormFieldState,
-  modifier: Modifier = Modifier,
-) {
-  var showError by rememberSaveable { mutableStateOf(false) }
-  var hadFocus = rememberSaveable { false }
-
-  val isError = remember(showError, fieldState.enabled, fieldState.isValid) {
-    showError && fieldState.enabled && !fieldState.isValid
-  }
-
-  LaunchedEffect(Unit) {
-    snapshotFlow { fieldState.isValid }.collectLatest {
-      showError = false
-    }
-  }
-
-  Column(
-    modifier = modifier.onFocusChanged {
-      if (hadFocus && !it.hasFocus) showError = !fieldState.isValid
-      hadFocus = it.hasFocus
-    },
-  ) {
-    Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = modifier,
-    ) {
-      FormField(
-        fieldState = fieldState.minutesState,
-        label = {
-          Text(
-            text = stringResource(R.string.label_minutes),
-            overflow = TextOverflow.Ellipsis,
-            softWrap = false
-          )
-        },
-        isError = isError,
-        errorText = null,
-        shape = RectangleShape,
-        colors = borderlessTextFieldColors(),
-        modifier = Modifier.weight(1f),
-      )
-      Text(
-        text = ":",
-        textAlign = TextAlign.Center,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 20.sp,
-        modifier = Modifier.padding(horizontal = 6.dp),
-      )
-      FormField(
-        fieldState = fieldState.secondsState,
-        label = {
-          Text(
-            text = stringResource(R.string.label_seconds),
-            overflow = TextOverflow.Ellipsis,
-            softWrap = false
-          )
-        },
-        isError = isError,
-        errorText = null,
-        shape = RectangleShape,
-        colors = borderlessTextFieldColors(),
-        modifier = Modifier.weight(1f),
-      )
-    }
-    if (isError && fieldState.errors.isNotEmpty()) {
-      Row(modifier = Modifier.padding(bottom = 4.dp)) {
-        fieldState.errors.forEach { error ->
-          Text(
-            text = error.invoke(),
-            style = MaterialTheme.typography.bodySmall,
-            color = borderlessTextFieldColors().errorSupportingTextColor,
-            modifier = Modifier.padding(horizontal = 20.dp)
-          )
         }
       }
     }

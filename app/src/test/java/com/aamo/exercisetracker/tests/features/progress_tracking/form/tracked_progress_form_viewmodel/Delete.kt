@@ -18,14 +18,14 @@ class Delete : UnconfinedTest() {
   @Test
   fun `deleteData called`() = runTest(UnconfinedTestDispatcher()) {
     var called: TrackedProgress? = null
-    val data = TrackedProgress(name = "Progress 1")
+    val data = TrackedProgress(id = 1, name = "Progress 1")
     val viewmodel = TrackedProgressFormViewModel(
       fetchData = { data },
       saveData = { fail() },
       deleteData = { called = it })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
     viewmodel.delete()

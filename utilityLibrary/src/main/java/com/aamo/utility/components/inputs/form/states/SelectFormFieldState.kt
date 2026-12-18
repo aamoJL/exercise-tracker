@@ -10,7 +10,7 @@ import com.aamo.utility.components.inputs.form.validators.Validator
 
 open class SelectFormFieldState<T>(
   initValue: T,
-  val valueValidators: Array<Validator<T>> = emptyArray(),
+  private val valueValidators: Array<Validator<T>> = emptyArray(),
 ) : FieldState<T>() {
   override var value by mutableStateOf(initValue)
 

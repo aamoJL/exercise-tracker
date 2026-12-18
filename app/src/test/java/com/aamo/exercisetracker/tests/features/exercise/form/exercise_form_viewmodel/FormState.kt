@@ -77,8 +77,8 @@ class Form {
         .apply { sets.fields.first().value = 10 },
       ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { timerToggle.update(true) },
       ExerciseFormViewModel.ExerciseForm(exercise, listOf(set)).apply { restToggle.update(false) },
-    ).forEach {
-      assertTrue(it.hasChanges)
+    ).forEachIndexed { index, form ->
+      assertTrue(index.toString(), form.hasChanges)
     }
   }
 }

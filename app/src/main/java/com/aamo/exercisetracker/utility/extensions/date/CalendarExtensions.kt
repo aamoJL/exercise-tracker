@@ -52,7 +52,7 @@ fun Calendar.getLocalDayOrder(): List<Day> {
   }
 
   val afterLocalFirstDay = listOfDays.slice(0..<firstDayOfWeekIndex)
-  val beforeLocalFistDay = listOfDays.slice(firstDayOfWeekIndex..<listOfDays.count())
+  val beforeLocalFistDay = listOfDays.slice(firstDayOfWeekIndex..<listOfDays.size)
 
   return beforeLocalFistDay.plus(afterLocalFirstDay)
 }

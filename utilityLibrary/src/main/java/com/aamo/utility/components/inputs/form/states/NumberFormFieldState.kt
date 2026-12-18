@@ -58,14 +58,20 @@ class NumberFormFieldState(
     inputTransformation?.let { custom -> default.then(custom) } ?: default
   },
   outputTransformation = outputTransformation,
-)
+) {
+  fun update(value: Int) {
+    this.state.edit { replace(0, length, value.toString()) }
+  }
+}
 
 class NullableNumberFormFieldState(
+  initEnabled: Boolean = true,
   initValue: Int? = null,
   valueValidators: Array<Validator<Int?>> = emptyArray(),
   inputTransformation: InputTransformation? = null,
   outputTransformation: OutputTransformation? = null,
 ) : TextBasedFieldState<Int?>(
+  initEnabled = initEnabled,
   initText = initValue?.toString() ?: String.EMPTY,
   valueConversion = { stringToNullableInt(it) },
   valueValidators = valueValidators,

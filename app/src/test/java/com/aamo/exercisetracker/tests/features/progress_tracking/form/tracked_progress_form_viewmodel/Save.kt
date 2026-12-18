@@ -2,8 +2,9 @@ package com.aamo.exercisetracker.tests.features.progress_tracking.form.tracked_p
 
 import com.aamo.exercisetracker.database.entities.TrackedProgress
 import com.aamo.exercisetracker.features.progress_tracking.form.TrackedProgressFormViewModel
-import com.aamo.exercisetracker.features.progress_tracking.form.models.TrackedProgressFormFields
+import com.aamo.exercisetracker.features.progress_tracking.form.models.ProgressType
 import com.aamo.exercisetracker.test_utility.ui.rules.UnconfinedTest
+import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.fail
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,21 +27,21 @@ class Save : UnconfinedTest() {
       deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
     val newName = "New name"
     val newInterval = 2
     val newUnit = "New Unit"
-    viewmodel.formState.value!!.progressName.update(newName)
-    viewmodel.formState.value!!.weeklyInterval.update(newInterval)
-    viewmodel.formState.value!!.progressValueUnit.update(newUnit)
-    viewmodel.formState.value!!.progressType.update(TrackedProgressFormFields.ProgressType.STOPWATCH)
+    viewmodel.form.value!!.name.update(newName)
+    viewmodel.form.value!!.intervalWeeks.update(newInterval)
+    viewmodel.form.value!!.unit.update(newUnit)
+    viewmodel.form.value!!.progressType.update(ProgressType.STOPWATCH) // Should change unit to empty
 
     val expected = data.copy(
       name = newName,
       intervalWeeks = newInterval,
-      unit = newUnit,
+      unit = String.EMPTY,
       hasStopWatch = true,
       timerTime = null
     )

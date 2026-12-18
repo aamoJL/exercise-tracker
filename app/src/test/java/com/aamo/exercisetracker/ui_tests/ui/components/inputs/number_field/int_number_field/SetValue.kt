@@ -23,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 class SetValue {
   @get:Rule val rule = createComposeRule()
 
-  val validator = IntFieldValidator
+  private val validator = IntFieldValidator
 
   private fun assertText(text: String) {
     rule.onNodeWithTag(TestTags.NODE.name).assert(hasText(text))
