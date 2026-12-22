@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.aamo.exercisetracker.features.routine.form.models.RoutineScheduleFieldState
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.Day
 import com.aamo.exercisetracker.utility.extensions.date.getLocalDayOrder
@@ -21,14 +22,15 @@ import java.util.Calendar
 
 @Composable
 fun ScheduleInput(
-  selections: List<Day>, onChange: (List<Day>) -> Unit, modifier: Modifier = Modifier
+  fieldState: RoutineScheduleFieldState,
+  modifier: Modifier = Modifier,
 ) {
   val days = remember { Calendar.getInstance().getLocalDayOrder() }
 
   Column(modifier = modifier) {
     Row(horizontalArrangement = Arrangement.Center) {
       days.forEach { day ->
-        val isSelected = selections.contains(day)
+        val isSelected = fieldState.values.contains(day)
 
         IconToggleButton(
           colors = IconButtonDefaults.iconToggleButtonColors(
@@ -38,8 +40,8 @@ fun ScheduleInput(
           ),
           checked = isSelected,
           onCheckedChange = { selection ->
-            if (selection && !selections.contains(day)) onChange(selections.plus(day))
-            else onChange(selections.minus(day))
+            if (selection) fieldState.values.add(day)
+            else fieldState.values.remove(day)
           },
         ) {
           Text(stringResource(day.nameResourceKey).take(2))
@@ -54,7 +56,11 @@ fun ScheduleInput(
 private fun Preview() {
   ExerciseTrackerTheme {
     ElevatedCard {
-      ScheduleInput(selections = listOf(Day.WEDNESDAY, Day.SATURDAY), onChange = {})
+      ScheduleInput(
+        fieldState = RoutineScheduleFieldState(
+          initValues = listOf(Day.WEDNESDAY, Day.SATURDAY)
+        )
+      )
     }
   }
 }

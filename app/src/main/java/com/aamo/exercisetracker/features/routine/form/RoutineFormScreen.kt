@@ -7,14 +7,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,8 +25,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -46,7 +42,7 @@ import com.aamo.exercisetracker.database.entities.Routine
 import com.aamo.exercisetracker.database.entities.RoutineSchedule
 import com.aamo.exercisetracker.database.entities.RoutineWithSchedule
 import com.aamo.exercisetracker.features.routine.form.components.ScheduleInput
-import com.aamo.exercisetracker.features.routine.form.models.RoutineFormFields
+import com.aamo.exercisetracker.features.routine.form.models.RoutineScheduleFieldState
 import com.aamo.exercisetracker.features.routine.form.use_cases.deleteRoutine
 import com.aamo.exercisetracker.features.routine.form.use_cases.fetchRoutineWithSchedule
 import com.aamo.exercisetracker.features.routine.form.use_cases.saveRoutine
@@ -59,8 +55,11 @@ import com.aamo.exercisetracker.ui.components.modals.DeleteDialog
 import com.aamo.exercisetracker.ui.components.modals.UnsavedDialog
 import com.aamo.exercisetracker.ui.theme.ExerciseTrackerTheme
 import com.aamo.exercisetracker.utility.extensions.date.Day
-import com.aamo.exercisetracker.utility.viewmodels.SavingState
-import com.aamo.exercisetracker.utility.viewmodels.ViewModelState
+import com.aamo.utility.components.inputs.form.Field
+import com.aamo.utility.components.inputs.form.Form
+import com.aamo.utility.components.inputs.form.inputs.FormField
+import com.aamo.utility.components.inputs.form.states.TextFormFieldState
+import com.aamo.utility.components.inputs.form.validators.TextValidator
 import com.aamo.utility.extensions.ifElse
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -78,42 +77,50 @@ class RoutineFormViewModel(
   private val saveData: suspend (RoutineWithSchedule) -> Unit,
   private val deleteData: suspend (Routine) -> Unit
 ) : ViewModel() {
-  class FormState(fields: RoutineFormFields) {
-    val routineName = ViewModelState(fields.name).onChange { onUnsavedChanges() }
-    val selectedDays = ViewModelState(fields.days).onChange { onUnsavedChanges() }
-    val isNew = fields.name.isEmpty()
-    var savingState by mutableStateOf(SavingState())
+  class RoutineForm(
+    private val routine: Routine,
+    private val schedule: RoutineSchedule?,
+  ) : Form() {
+    @Field val name = TextFormFieldState(
+      initValue = routine.name,
+      valueValidators = arrayOf(TextValidator.required()),
+    )
+    @Field val days = RoutineScheduleFieldState(
+      initValues = schedule?.asListOfDays() ?: emptyList(),
+    )
 
-    fun canSave(): Boolean {
-      return when {
-        savingState.state == SavingState.State.SAVING -> false
-        routineName.value.isEmpty() -> false
-        else -> true
-      }
+    val isNew = routine.id == 0L
+
+    fun getRoutine(): Routine {
+      return routine.copy(
+        name = name.value,
+      )
     }
 
-    private fun onUnsavedChanges() {
-      if (!savingState.unsavedChanges) {
-        savingState = savingState.copy(unsavedChanges = true)
-      }
+    fun getSchedule(): RoutineSchedule {
+      return (schedule ?: RoutineSchedule(routineId = routine.id)).copy(
+        sunday = days.values.contains(Day.SUNDAY),
+        monday = days.values.contains(Day.MONDAY),
+        tuesday = days.values.contains(Day.TUESDAY),
+        wednesday = days.values.contains(Day.WEDNESDAY),
+        thursday = days.values.contains(Day.THURSDAY),
+        friday = days.values.contains(Day.FRIDAY),
+        saturday = days.values.contains(Day.SATURDAY),
+      )
     }
   }
 
-  private var model: RoutineWithSchedule? = null
-
-  private val _formState = MutableSharedFlow<FormState?>().onStart {
+  private val _form = MutableSharedFlow<RoutineForm?>().onStart {
     val data = fetchData() ?: throw Exception("Failed to fetch data")
-    model = data
 
     emit(
-      FormState(
-        fields = RoutineFormFields(
-          name = data.routine.name, days = data.schedule?.asListOfDays() ?: emptyList()
-        )
+      RoutineForm(
+        routine = data.routine,
+        schedule = data.schedule,
       )
     )
   }.catch { }
-  val formState = _formState.stateIn(
+  val form = _form.stateIn(
     scope = viewModelScope, started = SharingStarted.Lazily, initialValue = null
   )
 
@@ -121,33 +128,17 @@ class RoutineFormViewModel(
    * Saves the routine to the database
    */
   fun save() {
-    val formState = formState.value ?: return
-    if (!formState.canSave()) return
-
-    formState.apply { savingState = savingState.getAsSaving() }
+    val form = form.value ?: return
+    if (!form.isValid) return
 
     viewModelScope.launch {
-      runCatching {
-        saveData(formState.let { s ->
-          checkNotNull(model).let { model ->
-            model.copy(
-              routine = model.routine.copy(name = s.routineName.value),
-              schedule = (model.schedule ?: RoutineSchedule(routineId = model.routine.id)).copy(
-                sunday = s.selectedDays.value.contains(Day.SUNDAY),
-                monday = s.selectedDays.value.contains(Day.MONDAY),
-                tuesday = s.selectedDays.value.contains(Day.TUESDAY),
-                wednesday = s.selectedDays.value.contains(Day.WEDNESDAY),
-                thursday = s.selectedDays.value.contains(Day.THURSDAY),
-                friday = s.selectedDays.value.contains(Day.FRIDAY),
-                saturday = s.selectedDays.value.contains(Day.SATURDAY),
-              )
-            )
-          }
-        })
-      }.onSuccess { _ ->
-        formState.apply { savingState = savingState.getAsSaved() }
-      }.onFailure { error ->
-        formState.apply { savingState = savingState.getAsError(error = Error(error)) }
+      form.submit {
+        saveData(
+          RoutineWithSchedule(
+            routine = form.getRoutine(),
+            schedule = form.getSchedule(),
+          )
+        )
       }
     }
   }
@@ -156,17 +147,19 @@ class RoutineFormViewModel(
    * Deletes the routine from the database
    */
   fun delete() {
-    val state = formState.value ?: return
-    if (state.isNew) return
+    val form = form.value ?: return
+    if (form.isNew) return
 
     viewModelScope.launch {
-      runCatching { deleteData(checkNotNull(model?.routine)) }
+      runCatching { deleteData(form.getRoutine()) }
     }
   }
 }
 
 fun NavGraphBuilder.routineFormScreen(
-  onBack: () -> Unit, onSaved: (id: Long) -> Unit, onDeleted: () -> Unit
+  onBack: () -> Unit,
+  onSaved: (id: Long) -> Unit,
+  onDeleted: () -> Unit,
 ) {
   composable<RoutineFormScreen> { navStack ->
     val (id) = navStack.toRoute<RoutineFormScreen>()
@@ -189,11 +182,11 @@ fun NavGraphBuilder.routineFormScreen(
         )
       }
     })
-    val formState by viewmodel.formState.collectAsStateWithLifecycle()
+    val form by viewmodel.form.collectAsStateWithLifecycle()
 
-    LoadingScreen(model = formState) {
+    LoadingScreen(model = form) {
       RoutineFormScreenContent(
-        formState = it,
+        form = it,
         onBack = onBack,
         onSave = { viewmodel.save() },
         onDelete = { viewmodel.delete() })
@@ -203,14 +196,11 @@ fun NavGraphBuilder.routineFormScreen(
 
 @Composable
 private fun RoutineFormScreenContent(
-  formState: RoutineFormViewModel.FormState,
+  form: RoutineFormViewModel.RoutineForm,
   onBack: () -> Unit,
   onSave: () -> Unit,
   onDelete: () -> Unit,
 ) {
-  val unsavedChanges =
-    remember(formState.savingState.unsavedChanges) { formState.savingState.unsavedChanges }
-
   var openDeleteDialog by remember { mutableStateOf(false) }
   var openUnsavedDialog by remember { mutableStateOf(false) }
 
@@ -231,44 +221,49 @@ private fun RoutineFormScreenContent(
       onDelete()
     })
 
-  BackHandler(enabled = unsavedChanges) {
+  BackHandler(enabled = form.hasChanges) {
     openUnsavedDialog = true
   }
 
   Scaffold(
     topBar = {
-      TopAppBar(title = {
-        Text(
-          text = ifElse(
-            condition = formState.isNew,
-            ifTrue = { stringResource(R.string.title_new_routine) },
-            ifFalse = { stringResource(R.string.title_existing_routine) })
-        )
-      }, navigationIcon = {
-        BackNavigationIconButton(onBack = {
-          if (unsavedChanges) openUnsavedDialog = true else onBack()
-        })
-      }, actions = {
-        if (!formState.isNew) {
-          IconButton(onClick = { openDeleteDialog = true }) {
+      TopAppBar(
+        title = {
+          Text(
+            text = ifElse(
+              condition = form.isNew,
+              ifTrue = { stringResource(R.string.title_new_routine) },
+              ifFalse = { stringResource(R.string.title_existing_routine) })
+          )
+        },
+        navigationIcon = {
+          BackNavigationIconButton(onBack = {
+            if (form.hasChanges) openUnsavedDialog = true else onBack()
+          })
+        },
+        actions = {
+          if (!form.isNew) {
+            IconButton(onClick = { openDeleteDialog = true }) {
+              Icon(
+                painter = painterResource(R.drawable.rounded_delete_24),
+                contentDescription = stringResource(R.string.cd_delete_routine)
+              )
+            }
+          }
+          LoadingIconButton(
+            onClick = onSave,
+            isLoading = form.isSubmitting,
+            enabled = form.isValid,
+          ) {
             Icon(
-              painter = painterResource(R.drawable.rounded_delete_24),
-              contentDescription = stringResource(R.string.cd_delete_routine)
+              painter = painterResource(R.drawable.round_done_24),
+              contentDescription = stringResource(R.string.cd_save_routine)
             )
           }
-        }
-        LoadingIconButton(
-          onClick = onSave,
-          isLoading = formState.savingState.state == SavingState.State.SAVING,
-          enabled = formState.canSave()
-        ) {
-          Icon(
-            painter = painterResource(R.drawable.round_done_24),
-            contentDescription = stringResource(R.string.cd_save_routine)
-          )
-        }
-      })
-    }, modifier = Modifier.imePadding()
+        },
+      )
+    },
+    modifier = Modifier.imePadding(),
   ) { innerPadding ->
     Column(
       verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -288,15 +283,11 @@ private fun RoutineFormScreenContent(
               .padding(bottom = 4.dp)
               .fillMaxWidth()
           ) {
-            TextField(
-              value = formState.routineName.value,
+            FormField(
+              fieldState = form.name,
               label = { Text(stringResource(R.string.label_name)) },
               shape = RectangleShape,
               colors = borderlessTextFieldColors(),
-              onValueChange = { formState.routineName.update(it) },
-              keyboardOptions = KeyboardOptions(
-                imeAction = ImeAction.Next, capitalization = KeyboardCapitalization.Sentences
-              ),
               modifier = Modifier.fillMaxWidth()
             )
           }
@@ -304,13 +295,13 @@ private fun RoutineFormScreenContent(
       }
       Column(horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalDividerLabel(
-          label = stringResource(R.string.label_schedule), modifier = Modifier.padding(12.dp)
+          label = stringResource(R.string.label_schedule),
+          modifier = Modifier.padding(12.dp),
         )
         ElevatedCard(shape = RoundedCornerShape(50), modifier = Modifier) {
           ScheduleInput(
-            selections = formState.selectedDays.value,
-            onChange = { formState.selectedDays.update(it) },
-            modifier = Modifier.padding(4.dp)
+            fieldState = form.days,
+            modifier = Modifier.padding(4.dp),
           )
         }
       }
@@ -324,10 +315,18 @@ private fun RoutineFormScreenContent(
 private fun Preview() {
   ExerciseTrackerTheme {
     RoutineFormScreenContent(
-      formState = RoutineFormViewModel.FormState(
-      fields = RoutineFormFields(
-        name = "Name", days = listOf(Day.MONDAY, Day.WEDNESDAY, Day.SATURDAY)
-      )
-    ), onBack = {}, onSave = {}, onDelete = {})
+      form = RoutineFormViewModel.RoutineForm(
+        routine = Routine(
+          name = "Name",
+        ),
+        schedule = RoutineSchedule(
+          routineId = 0,
+          monday = true,
+          wednesday = true,
+          saturday = true,
+        ),
+      ),
+      onBack = {}, onSave = {}, onDelete = {},
+    )
   }
 }

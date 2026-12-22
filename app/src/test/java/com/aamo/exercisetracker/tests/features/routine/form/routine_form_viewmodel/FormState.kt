@@ -1,7 +1,8 @@
 package com.aamo.exercisetracker.tests.features.routine.form.routine_form_viewmodel
 
+import com.aamo.exercisetracker.database.entities.Routine
+import com.aamo.exercisetracker.database.entities.RoutineSchedule
 import com.aamo.exercisetracker.features.routine.form.RoutineFormViewModel
-import com.aamo.exercisetracker.features.routine.form.models.RoutineFormFields
 import com.aamo.exercisetracker.utility.extensions.date.Day
 import com.aamo.utility.extensions.EMPTY
 import junit.framework.TestCase.assertFalse
@@ -12,34 +13,36 @@ import org.junit.Test
 class FormState {
   @Test
   fun canSave() {
-    val fields = RoutineFormFields(name = "Routine 1", days = listOf(Day.SUNDAY))
+    val routine = Routine(name = "Routine 1")
+    val schedule = RoutineSchedule(routineId = 0, sunday = true)
 
-    assertTrue(RoutineFormViewModel.FormState(fields = fields).canSave())
-    assertTrue(RoutineFormViewModel.FormState(fields = fields.copy(days = emptyList())).canSave())
+    assertTrue(RoutineFormViewModel.RoutineForm(routine, schedule).isValid)
+    assertTrue(RoutineFormViewModel.RoutineForm(routine, schedule.copy(sunday = false)).isValid)
 
-    assertFalse(RoutineFormViewModel.FormState(fields = fields.copy(name = String.EMPTY)).canSave())
     assertFalse(
-      RoutineFormViewModel.FormState(fields = fields).apply {
-        savingState = savingState.getAsSaving()
-      }.canSave()
+      RoutineFormViewModel.RoutineForm(
+        routine.copy(name = String.EMPTY), schedule
+      ).isValid
+    )
+    assertFalse(
+      RoutineFormViewModel.RoutineForm(routine, schedule).apply { isSubmitting = true }.isValid
     )
   }
 
   @Test
   fun unsavedChanges() {
-    val fields = RoutineFormFields(name = "Routine 1", days = listOf(Day.SUNDAY))
+    val routine = Routine(name = "Routine 1")
+    val schedule = RoutineSchedule(routineId = 0, sunday = true)
 
-    assertFalse(RoutineFormViewModel.FormState(fields = fields).savingState.unsavedChanges)
+    assertFalse(RoutineFormViewModel.RoutineForm(routine, schedule).hasChanges)
 
     assertTrue(
-      RoutineFormViewModel.FormState(fields = fields).apply {
-        routineName.update("New name")
-      }.savingState.unsavedChanges
+      RoutineFormViewModel.RoutineForm(routine, schedule)
+        .apply { name.update("New name") }.hasChanges
     )
     assertTrue(
-      RoutineFormViewModel.FormState(fields = fields).apply {
-        selectedDays.update(listOf(Day.MONDAY))
-      }.savingState.unsavedChanges
+      RoutineFormViewModel.RoutineForm(routine, schedule)
+        .apply { days.values.add(Day.MONDAY) }.hasChanges
     )
   }
 }

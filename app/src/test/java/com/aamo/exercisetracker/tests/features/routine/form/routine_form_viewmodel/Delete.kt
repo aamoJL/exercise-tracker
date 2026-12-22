@@ -26,7 +26,7 @@ class Delete : UnconfinedTest() {
       deleteData = { called = it })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
     viewmodel.delete()

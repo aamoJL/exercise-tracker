@@ -21,6 +21,7 @@ open class DurationFormFieldState(
   outputTransformation: OutputTransformation? = null,
 ) : FieldState<Duration>(initEnabled = initEnabled) {
   override var enabled: Boolean = super.enabled
+    get() = hoursState.enabled
     set(value) {
       hoursState.enabled = value
       minutesState.enabled = value

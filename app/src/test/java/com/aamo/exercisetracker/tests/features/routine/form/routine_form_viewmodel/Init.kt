@@ -26,24 +26,24 @@ class Init : UnconfinedTest() {
       RoutineFormViewModel(fetchData = { data }, saveData = { fail() }, deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertTrue(uiState.isNew)
   }
 
   @Test
   fun `is not new`() = runTest(UnconfinedTestDispatcher()) {
-    val data = RoutineWithSchedule(routine = Routine(name = "Routine 1"), schedule = null)
+    val data = RoutineWithSchedule(routine = Routine(id = 1), schedule = null)
     val viewmodel =
       RoutineFormViewModel(fetchData = { data }, saveData = { fail() }, deleteData = { fail() })
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val uiState = checkNotNull(viewmodel.formState.value)
+    val uiState = checkNotNull(viewmodel.form.value)
     assertFalse(uiState.isNew)
   }
 
@@ -58,11 +58,11 @@ class Init : UnconfinedTest() {
 
 
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      viewmodel.formState.collect()
+      viewmodel.form.collect()
     }
 
-    val formState = checkNotNull(viewmodel.formState.value)
-    assertEquals(data.routine.name, formState.routineName.value)
-    assertEquals(data.schedule!!.asListOfDays(), formState.selectedDays.value)
+    val formState = checkNotNull(viewmodel.form.value)
+    assertEquals(data.routine.name, formState.name.value)
+    assertEquals(data.schedule!!.asListOfDays(), formState.days.values)
   }
 }
